@@ -1,0 +1,40 @@
+services:
+  webapp:
+    image: demo-iberdrola:0.0.1
+    build: ./
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: cncfjy
+      SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA: demo_iberdrola
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+        test: ["CMD-SHELL", "curl -fsS http://localhost:8080/demo-iberdrola/api/users || exit 1"]
+        interval: 5s
+        timeout: 5s
+        retries: 24
+
+  db:
+    image: postgres:latest
+    ports:
+    - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: cncfjy
+    volumes:
+      - datos-postgres:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  datos-postgres:

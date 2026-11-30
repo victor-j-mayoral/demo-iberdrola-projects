@@ -1,4 +1,4 @@
-cd webapp
+#!/bin/bash
+
 mvn clean package
-cd ..
 docker compose up --build
