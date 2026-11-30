@@ -59,13 +59,6 @@ Thumbs.db
 *.cs
 *~
 
-# Liberty
-wlp/usr/servers/*/logs/
-wlp/usr/servers/*/workarea/
-wlp/usr/servers/*/dropins/
-wlp/usr/servers/*/apps/
-wlp/usr/servers/*/configDropins/
-
 # Specific project directories
 liberty-rest-app/target/
 mp-ecomm-store/target/
