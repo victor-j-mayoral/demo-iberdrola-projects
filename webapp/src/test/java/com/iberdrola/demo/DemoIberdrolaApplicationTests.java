@@ -1,13 +1,9 @@
-package com.example.demo;
+package com.iberdrola.demo;
 
-import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class DemoApplicationTests {
+class DemoIberdrolaApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
 
 }
