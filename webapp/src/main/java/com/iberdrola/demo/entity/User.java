@@ -24,7 +24,7 @@ import lombok.NoArgsConstructor;
 @Builder
 
 @Entity
-@Table(name = "user")
+@Table(name = "users", schema = "demo_iberdrola")
 public class User {
 
 	@Id
@@ -34,17 +34,17 @@ public class User {
 
     @NotEmpty(message = "Name cannot be empty")
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
-    @Column(name = "name")
+    @Column(name = "name", nullable = false)
     private String name;
 
     @NotEmpty(message = "Email cannot be empty")
     @Email(message = "Email should be valid")
     @Size(max = 255, message = "Email must not exceed 255 characters")
-    @Column(name = "email")
+    @Column(name = "email", unique = true, nullable = false)
     private String email;
 
     @NotEmpty(message = "Password hash cannot be empty")
-    @Column(name = "password_hash")
+    @Column(name = "password_hash", nullable = false)
     private String passwordHash;
     
     @Size(max = 200, message = "Address must not exceed 200 characters")
