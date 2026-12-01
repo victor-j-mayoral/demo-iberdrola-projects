@@ -1,4 +1,4 @@
 #!/bin/bash
 
-mvn clean package
+./mvnw clean package
 docker compose up --build
