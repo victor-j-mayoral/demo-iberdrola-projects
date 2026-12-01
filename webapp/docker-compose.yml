@@ -1,10 +1,12 @@
+name: demo-iberdrola-webapp
+
 services:
   webapp:
     image: demo-iberdrola:0.0.1
+    container_name: iberdrola-web
     build: ./
     ports:
       - "8080:8080"
-      - "8443:8443"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/postgres
       SPRING_DATASOURCE_USERNAME: postgres
@@ -17,12 +19,13 @@ services:
         test: ["CMD-SHELL", "curl -fsS http://localhost:8080/demo-iberdrola/api/users || exit 1"]
         interval: 5s
         timeout: 5s
-        retries: 24
+        retries: 3
 
   db:
     image: postgres:latest
+    container_name: db-postgres
     ports:
-    - "5432:5432"
+    - "127.0.0.1:5433:5432"
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
@@ -34,7 +37,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 3
 
 volumes:
   datos-postgres:
