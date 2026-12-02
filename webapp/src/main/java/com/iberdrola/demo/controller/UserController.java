@@ -2,6 +2,8 @@ package com.iberdrola.demo.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -10,10 +12,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.iberdrola.demo.entity.User;
 import com.iberdrola.demo.service.UserService;
 
+import org.springframework.security.oauth2.jwt.Jwt;
 import jakarta.validation.Valid;
 
 
@@ -38,7 +42,20 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public User getUserById(@PathVariable Long id) {
+    public User getUserById(@PathVariable Long id,
+            @AuthenticationPrincipal Jwt jwt) {
+
+    	// Token contains the authenticated user id
+        String username = jwt.getClaimAsString("preferred_username");
+
+        // This avoids that an user could see another's one profile
+        if (!String.valueOf(id).equals(username)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "No puedes consultar este usuario"
+            );
+        }    	
+    	
         return userService.findById(id);
     }
 
