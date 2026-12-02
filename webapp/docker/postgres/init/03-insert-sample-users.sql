@@ -12,7 +12,7 @@ VALUES
         'Luis Pérez',
         'luis.perez@example.com',
         '$2a$12$RFJ4Gswykwvt8ywHiLy68.ecA.OtZ3dRlHhwsZ6wwyErZNUtcD21G',
-        NULL,
+        'La Manga del Mar Menor, Murcia',
         NULL
     ),
     (
