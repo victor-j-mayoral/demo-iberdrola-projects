@@ -1,6 +1,17 @@
 name: demo-iberdrola-webapp
 
 services:
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.2
+    container_name: keycloak-dev
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8081:8080"
+
   webapp:
     image: demo-iberdrola:0.0.1
     container_name: iberdrola-web
@@ -12,7 +23,11 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: cncfjy
       SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA: demo_iberdrola
+      JWT_ISSUER_URI: http://localhost:8081/realms/demo-iberdrola
+      JWK_SET_URI: http://keycloak-dev:8080/realms/demo-iberdrola/protocol/openid-connect/certs
     depends_on:
+      keycloak:
+        condition: service_started
       db:
         condition: service_healthy
     healthcheck:
@@ -25,7 +40,7 @@ services:
     image: postgres:latest
     container_name: db-postgres
     ports:
-    - "127.0.0.1:5433:5432"
+    - "5433:5432"
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
