@@ -59,11 +59,8 @@ Thumbs.db
 *.cs
 *~
 
-# Specific project directories
-liberty-rest-app/target/
-mp-ecomm-store/target/
-
-/node_modules/
+# Environment definitions files
+.env
 
 # Antora build output
 /build/
