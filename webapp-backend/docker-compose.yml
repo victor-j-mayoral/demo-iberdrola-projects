@@ -1,4 +1,4 @@
-name: demo-iberdrola-webapp
+name: demo-iberdrola-backend-webapp
 
 services:
 
@@ -13,8 +13,8 @@ services:
       - "8081:8080"
 
   webapp:
-    image: demo-iberdrola:0.0.1
-    container_name: iberdrola-web
+    image: demo-iberdrola-backend:0.0.1
+    container_name: demo-iberdrola-backend
     build: ./
     ports:
       - "${APP_PORT}:8080"
