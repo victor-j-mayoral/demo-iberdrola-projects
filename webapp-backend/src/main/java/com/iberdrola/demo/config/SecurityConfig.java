@@ -33,8 +33,8 @@ public class SecurityConfig {
     }
     
     
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+    @Bean 
+    CorsConfigurationSource corsConfigurationSource() {
     	
         CorsConfiguration configuration = new CorsConfiguration();
 
