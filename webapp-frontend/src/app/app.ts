@@ -1,17 +1,47 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { httpResource } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
 import { User } from './models/user';
+import { UserService } from './services/user';
+
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [CommonModule],
   selector: 'app-root',
+  standalone: true,
   styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: `
+    <h1>Users</h1>
+
+    <button type="button" (click)="getAllUsers()">
+      Obtain ALL Users
+    </button>
+
+    <p *ngIf="error">{{ error }}</p>
+
+    <ul>
+      <li *ngFor="let user of users()">
+        {{ user.name }} — {{ user.email }}
+      </li>
+    </ul>
+  `
 })
 export class App {
-  protected readonly title = signal('webapp-frontend');
+  users= signal<User[]>([]);
+  error = '';
 
-  // GET request automatically done when starting...
-  users = httpResource<User[]>(() => 'https://typicode.com');
+  constructor(private userService: UserService) {}
+
+  getAllUsers(): void {
+    this.error = '';
+
+    this.userService.getAllUsers().subscribe({
+      next: users => this.users.set(users),
+      error: err => {
+        console.error('Error obtaining Users:', err);
+        this.error = 'Could not pick any User.';
+      }
+    });
+  }
 }
