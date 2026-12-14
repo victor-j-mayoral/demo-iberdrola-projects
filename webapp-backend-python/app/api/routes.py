@@ -25,7 +25,7 @@ def get_users(db: Session = Depends(get_db)):
 @router.get("/api/users/{user_id}", response_model=UserOut)
 def get_user(user_id: int, db: Session = Depends(get_db)):
     """Return one User by its ID."""
-    user = db.scalar(select(User).where(User.id == user_id))
+    user = db.scalar(select(User).where(User.user_id == user_id))
 
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")

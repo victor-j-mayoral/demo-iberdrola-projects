@@ -1,12 +1,12 @@
 from pydantic import BaseModel, ConfigDict
 
 class UserOut(BaseModel):
-    userId: int
+    user_id: int
     name: str
     email: str
-    passwordHash: str
+    password_hash: str
     address: str
-    phoneNumber: str
+    phone_number: str
 
 
     model_config = ConfigDict(from_attributes=True)
