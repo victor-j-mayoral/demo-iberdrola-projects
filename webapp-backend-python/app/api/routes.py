@@ -1,11 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.postgres_database import get_db
-from app.models import User
-from app.schemas import UserOut
+from app.services import user_service
+from app.schemas.userout import UserOut
 
 
 router = APIRouter()
@@ -18,14 +17,13 @@ def health_check():
 @router.get("/api/users", response_model=list[UserOut])
 def get_users(db: Session = Depends(get_db)):
     """Return all Users."""
-
-    return db.scalars(select(User)).all()
+    return user_service.get_users(db)
 
 
 @router.get("/api/users/{user_id}", response_model=UserOut)
-def get_user(user_id: int, db: Session = Depends(get_db)):
+def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
     """Return one User by its ID."""
-    user = db.scalar(select(User).where(User.user_id == user_id))
+    user = user_service.get_user_by_id(db, user_id)
 
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
