@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.db.postgres_database import get_db
 from app.services import user_service
-from app.schemas.userout import UserOut
+from app.schemas.UserOut import UserOut
 
 
 router = APIRouter()

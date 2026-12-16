@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from app.models.user import User
+from app.models.User import User
 
 
 def get_users(db: Session) -> list[User]:
