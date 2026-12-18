@@ -56,4 +56,7 @@ public class User {
     @Column(name = "phone_number")
     private String phoneNumber;
     
+    @Column(name = "keycloak_subject", unique = true)
+    private String keycloakSubject;
+    
 }

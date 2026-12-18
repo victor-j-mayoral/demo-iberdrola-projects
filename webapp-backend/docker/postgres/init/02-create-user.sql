@@ -5,6 +5,7 @@ CREATE TABLE "demo_iberdrola"."users" (
     password_hash TEXT NOT NULL,
     address       VARCHAR(200),
     phone_number  VARCHAR(15),
+    keycloak_subject VARCHAR (36)
 
     CONSTRAINT user_name_length CHECK (char_length(name) BETWEEN 2 AND 100),
     CONSTRAINT user_email_not_empty CHECK (char_length(email) > 0),

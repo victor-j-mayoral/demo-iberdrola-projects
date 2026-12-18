@@ -47,16 +47,22 @@ public class UserController {
     public User getUserById(@PathVariable Long id,
             @AuthenticationPrincipal Jwt jwt) {
 
-    	// Token contains the authenticated user id
-        String username = jwt.getClaimAsString("preferred_username");
+    	// Token contains the authenticated user id        
+        String subject = jwt.getSubject();
+
+        User currentUser = userService.findByKeycloakSubject(subject)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.FORBIDDEN, "User not associated"
+            ));
 
         // This avoids that an user could see another's one profile
-        if (!String.valueOf(id).equals(username)) {
+        if (!id.equals(currentUser.getUserId())) {
             throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "No puedes consultar este usuario"
+                HttpStatus.FORBIDDEN,
+                "You are unauthorized to see this User"
             );
-        }    	
+        }
+        
     	
         return userService.findById(id);
     }

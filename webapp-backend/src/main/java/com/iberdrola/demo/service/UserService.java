@@ -130,6 +130,11 @@ public class UserService {
     }    
     
     
+    public Optional<User> findByKeycloakSubject(String keycloakSubject) {
+        return repository.findByKeycloakSubject(keycloakSubject);
+    }
+    
+    
     /**
      * Simple password hashing using SHA-256.
      * Note: In a production environment, use a more secure hashing algorithm with salt
