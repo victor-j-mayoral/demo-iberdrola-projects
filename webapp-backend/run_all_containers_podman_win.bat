@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-REM Ejecutar desde la carpeta donde está este .bat
+REM Execute from inside .bat file is hosted
 cd /d "%~dp0"
 
 echo === Compiling and building app ===
