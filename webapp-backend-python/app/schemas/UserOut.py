@@ -5,8 +5,8 @@ class UserOut(BaseModel):
     name: str
     email: str
     password_hash: str
-    address: str
-    phone_number: str
-
+    address: str | None = None
+    phone_number: str | None = None
+    keycloak_subject: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
