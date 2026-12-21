@@ -13,3 +13,4 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column("password_hash", String())
     address: Mapped[str] = mapped_column(String(200))
     phone_number: Mapped[str] = mapped_column("phone_number", String(15))
+    keycloak_subject: Mapped[str] = mapped_column("keycloak_subject", String(36))
