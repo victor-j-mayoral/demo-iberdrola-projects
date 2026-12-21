@@ -7,7 +7,7 @@ from app.services import user_service
 from app.schemas.UserOut import UserOut
 
 
-router = APIRouter()
+router = APIRouter(prefix="/demo-iberdrola")
 
 @router.get("/health")
 def health_check():
