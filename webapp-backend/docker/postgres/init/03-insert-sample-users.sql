@@ -1,5 +1,5 @@
 INSERT INTO "demo_iberdrola"."users"
-    (name, email, password_hash, address, phone_number)
+    (name, email, password_hash, address, phone_number, keycloak_subject)
 VALUES
     (
         'Ana García',
