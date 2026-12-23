@@ -1,0 +1,11 @@
+    <button type="button" (click)="getAllUsers()">
+      Obtain ALL Users (from PYTHON back end)
+    </button>
+
+    <p *ngIf="error">{{ error }}</p>
+
+    <ul>
+      <li *ngFor="let user of users()">
+        {{ user.name }} — {{ user.email }}
+      </li>
+    </ul>
