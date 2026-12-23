@@ -3,5 +3,6 @@ export interface User {
   name: string;
   email: string;
   address: string;
-  phoneNumber: string;
+  phone_number: string;
+  keycloak_subject: string;
 }
